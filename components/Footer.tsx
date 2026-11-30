@@ -1,7 +1,5 @@
-"use client";
-
 import Link from "next/link";
-import { useState } from "react";
+import { NewsletterForm } from "@/components/NewsletterForm";
 import { SITE } from "@/lib/constants";
 
 const FOOTER_LINKS = [
@@ -16,16 +14,6 @@ const FOOTER_LINKS = [
 ];
 
 export function Footer() {
-  const [email, setEmail] = useState("");
-  const [submitted, setSubmitted] = useState(false);
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!email.trim()) return;
-    // Placeholder: wire to an email/newsletter provider (see .env.example).
-    setSubmitted(true);
-  };
-
   return (
     <footer className="border-t border-hairline mt-24">
       <div className="mx-auto max-w-content px-5 sm:px-8 py-14 grid gap-12 md:grid-cols-3">
@@ -50,35 +38,12 @@ export function Footer() {
           ))}
         </nav>
 
-        <form onSubmit={handleSubmit} className="text-sm">
-          <label
-            htmlFor="newsletter-email"
-            className="block font-display font-semibold uppercase tracking-wide text-xs mb-2"
-          >
+        <div className="text-sm">
+          <p className="block font-display font-semibold uppercase tracking-wide text-xs mb-2">
             What does your tag say?
-          </label>
-          {submitted ? (
-            <p className="text-muted">You&apos;re on the list.</p>
-          ) : (
-            <div className="flex border border-ink">
-              <input
-                id="newsletter-email"
-                type="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="you@email.com"
-                className="w-full px-3 py-2 bg-transparent outline-none placeholder:text-muted/70"
-              />
-              <button
-                type="submit"
-                className="shrink-0 px-4 py-2 bg-ink text-paper font-medium hover:bg-ink/85 transition-colors"
-              >
-                Keep Me Posted
-              </button>
-            </div>
-          )}
-        </form>
+          </p>
+          <NewsletterForm id="newsletter-email" />
+        </div>
       </div>
 
       <div className="border-t border-hairline">

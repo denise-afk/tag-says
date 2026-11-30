@@ -4,6 +4,7 @@ import { ExamplesSection } from "@/components/ExamplesSection";
 import { AboutSection } from "@/components/AboutSection";
 import { SocialProofSection } from "@/components/SocialProofSection";
 import { FaqSection } from "@/components/FaqSection";
+import { NewsletterSection } from "@/components/NewsletterSection";
 
 export default function HomePage() {
   return (
@@ -13,6 +14,7 @@ export default function HomePage() {
       <ExamplesSection />
       <AboutSection />
       <SocialProofSection />
+      <NewsletterSection />
       <FaqSection />
     </>
   );

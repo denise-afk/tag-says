@@ -156,3 +156,10 @@ export const FAQ_ITEMS: FaqItem[] = [
       "Always. The Create Your Tag builder shows a live, true-to-print preview as you type \u2014 nothing goes to cart until it looks right.",
   },
 ];
+
+/**
+ * Kit (kit.com) form that collects mailing-list sign-ups. Free plan.
+ * Kit accepts a plain POST of `email_address` from any website and
+ * answers with JSON: {status: "success" | "failed", errors?}.
+ */
+export const NEWSLETTER_FORM_URL = "https://app.kit.com/forms/10263516/subscriptions";
